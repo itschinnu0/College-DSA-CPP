@@ -1,115 +1,87 @@
+
 #include <iostream>
 #include <string>
 using namespace std;
 
 class Course
 {
-    string code, name;
-    int total = 0, registered = 0;
+    string name;
+    int seats;
 
 public:
-    void input()
+    void setCourse(string n, int s)
     {
-        cout << "Enter Code, Name & Total Seats: ";
-        cin >> code >> name >> total;
+        name = n;
+        seats = s;
     }
 
-    void display(int index)
+    void display()
     {
-        cout << index << ".\t" << code << "\t\t" << name << "\t\t"
-             << total << "\t\t" << registered << "\t\t" << (total - registered) << "\n";
+        cout << name << " - " << seats << " seats available" << endl;
     }
 
-    void showSeats()
+    void registerCourse()
     {
-        cout << code << " (" << name << "): " << (total - registered) << " seats left\n";
-    }
-
-    bool registerSeat()
-    {
-        if (registered < total)
+        if (seats > 0)
         {
-            registered++;
-            cout << "Registration successful for " << name << "!\n";
-            return true;
+            seats--;
+            cout << "Registration Successful!" << endl;
+            cout << "Remaining seats: " << seats << endl;
         }
-        cout << "Registration failed: Course is full!\n";
-        return false;
+        else
+        {
+            cout << "No Seats Available" << endl;
+        }
     }
 };
 
 int main()
 {
-    Course courses[10];
-    int n, choice, totalRegistrations = 0;
+    Course c[3];
+    int choice;
+    char again;
 
-    cout << "Enter number of courses (max 10): ";
-    cin >> n;
-
-    for (int i = 0; i < n; i++)
-    {
-        cout << "\nCourse " << i + 1 << ":\n";
-        courses[i].input();
-    }
+    c[0].setCourse("ECE", 4);
+    c[1].setCourse("CIVIL", 6);
+    c[2].setCourse("MECH", 5);
 
     do
     {
-        cout << "\n========================================\n";
-        cout << "1. Display Courses\n";
-        cout << "2. Available Seats\n";
-        cout << "3. Register Course\n";
-        cout << "4. Total Registrations Count\n";
-        cout << "5. Exit\n";
-        cout << "----------------------------------------\n";
-        cout << "Enter Choice: ";
+        cout << "\n--- Available Courses ---" << endl;
+
+        for (int i = 0; i < 3; i++)
+        {
+            cout << i + 1 << ". ";
+            c[i].display();
+        }
+
+        cout << "\nEnter your course choice (1-3): ";
         cin >> choice;
 
         switch (choice)
         {
         case 1:
-            cout << "\n----------------------------------------------------------------------\n";
-            cout << "No.\tCode\t\tName\t\tTotal\t\tReg.\t\tAvailable\n";
-            cout << "----------------------------------------------------------------------\n";
-            for (int i = 0; i < n; i++)
-                courses[i].display(i + 1);
-            cout << "----------------------------------------------------------------------\n";
+            c[0].registerCourse();
             break;
 
         case 2:
-            cout << "\n--- Available Seats ---\n";
-            for (int i = 0; i < n; i++)
-                courses[i].showSeats();
+            c[1].registerCourse();
             break;
 
         case 3:
-        {
-            int num;
-            cout << "Enter course number (1 to " << n << "): ";
-            cin >> num;
-            if (num >= 1 && num <= n)
-            {
-                if (courses[num - 1].registerSeat())
-                    totalRegistrations++;
-            }
-            else
-            {
-                cout << "Invalid course selection!\n";
-            }
-            break;
-        }
-
-        case 4:
-            cout << "\nTotal Successful Registrations: " << totalRegistrations << "\n";
-            break;
-
-        case 5:
-            cout << "Exiting system. Goodbye!\n";
+            c[2].registerCourse();
             break;
 
         default:
-            cout << "Invalid choice! Please select 1-5.\n";
+            cout << "Invalid Course Choice!" << endl;
         }
-    } while (choice != 5);
+
+        cout << "\nDo you want to register again? (Y/N): ";
+        cin >> again;
+
+    } while (again == 'Y' || again == 'y');
+
+    cout << "\nThank you for using Course Registration System!" << endl;
 
     return 0;
 }
